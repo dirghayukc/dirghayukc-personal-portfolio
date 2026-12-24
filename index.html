@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dirghayu KC | Personal Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Dirghayu KC</h1>
+        <p>Student | Aspiring Software Developer</p>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about">
+            <h2>About Me</h2>
+            <img src="images/profile.png" alt="Portrait of Dirghayu KC" width="180" height="180">
+            <p>
+                My name is Dirghayu KC, and I am a student interested in technology
+                and software development. I enjoy learning how websites and applications
+                are planned, developed, and improved. I am continuing to strengthen my
+                programming knowledge through practical projects and independent learning.
+            </p>
+        </section>
+
+        <section id="skills">
+            <h2>Technical Skills</h2>
+            <dl>
+                <dt>HTML</dt>
+                <dd>Creating structured web pages with semantic elements and accessible content.</dd>
+
+                <dt>CSS</dt>
+                <dd>Understanding the basics of styling and arranging web page content.</dd>
+
+                <dt>Java</dt>
+                <dd>Practising object-oriented programming and basic application logic.</dd>
+
+                <dt>C++</dt>
+                <dd>Learning programming fundamentals, problem solving, and data structures.</dd>
+
+                <dt>Python</dt>
+                <dd>Using basic Python syntax for small programming exercises and tasks.</dd>
+            </dl>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+            <article>
+                <h3>JavaScript Practice Repository</h3>
+                <p>
+                    A JavaScript learning repository containing exercises covering
+                    variables, functions, arrays, loops, and basic DOM interactions.
+                </p>
+                <p>
+                    <a href="projects/javascript-practice/index.html">Open JavaScript Practice</a>
+                </p>
+            </article>
+            <article>
+                <h3>FOCUSFLOW Task Manager</h3>
+                <p>
+                    A productivity and task-management application focused on creating,
+                    updating, and organising daily tasks.
+                </p>
+                <p>
+                    <a href="projects/focusflow/index.html">Open FOCUSFLOW Task Manager</a>
+                </p>
+            </article>
+            <article>
+                <h3>Student Project Collaboration System</h3>
+                <p>
+                    A planned web application designed to help students collaborate,
+                    share project tasks, and track their progress.
+                </p>
+                <p>
+                    <a href="projects/student-collaboration/index.html">Open Collaboration System</a>
+                </p>
+            </article>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Me</h2>
+            <form action="#" method="post">
+                <p>
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" autocomplete="name" required>
+                </p>
+                <p>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                </p>
+                <p>
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="5" cols="35" required></textarea>
+                </p>
+                <button type="submit">Send Message</button>
+                <p id="form-status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Dirghayu KC. All rights reserved.</p>
+    </footer>
+    <script>
+        const contactForm = document.querySelector("#contact form");
+        const formStatus = document.querySelector("#form-status");
+
+        contactForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            formStatus.textContent = "Thank you! Your message has been prepared.";
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>

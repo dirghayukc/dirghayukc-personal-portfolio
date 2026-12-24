@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Practice</title>
+    <link rel="stylesheet" href="../../project.css">
+</head>
+<body>
+    <a class="back-link" href="../../index.html">← Back to portfolio</a>
+    <main class="project-shell">
+        <header class="project-header">
+            <div>
+                <p class="eyebrow">Practice tool</p>
+                <h1>JavaScript Calculator</h1>
+            </div>
+            <span class="status-badge">Beginner project</span>
+        </header>
+
+        <section class="calculator">
+            <div class="number-grid">
+                <label for="number-one">
+                    First number
+                    <input id="number-one" type="number" value="10">
+                </label>
+                <label for="number-two">
+                    Second number
+                    <input id="number-two" type="number" value="5">
+                </label>
+            </div>
+            <div class="calculator-actions">
+                <button id="add-button" type="button">Add</button>
+                <button id="subtract-button" type="button">Subtract</button>
+                <button id="multiply-button" type="button">Multiply</button>
+                <button id="divide-button" type="button">Divide</button>
+                <button id="clear-button" class="secondary-button" type="button">Clear</button>
+            </div>
+            <div id="output" class="result-box" aria-live="polite">
+                <span>Result</span>
+                <strong>—</strong>
+            </div>
+        </section>
+    </main>
+    <script>
+        const first = document.querySelector("#number-one");
+        const second = document.querySelector("#number-two");
+        const output = document.querySelector("#output");
+
+        function showResult(result) {
+            output.querySelector("strong").textContent = result;
+        }
+
+        function getNumbers() {
+            if (first.value.trim() === "" || second.value.trim() === "") {
+                showResult("Enter both numbers");
+                return null;
+            }
+            return [Number(first.value), Number(second.value)];
+        }
+
+        document.querySelector("#add-button").addEventListener("click", function () {
+            const numbers = getNumbers();
+            if (numbers) showResult(numbers[0] + numbers[1]);
+        });
+
+        document.querySelector("#subtract-button").addEventListener("click", function () {
+            const numbers = getNumbers();
+            if (numbers) showResult(numbers[0] - numbers[1]);
+        });
+
+        document.querySelector("#multiply-button").addEventListener("click", function () {
+            const numbers = getNumbers();
+            if (numbers) showResult(numbers[0] * numbers[1]);
+        });
+
+        document.querySelector("#divide-button").addEventListener("click", function () {
+            const numbers = getNumbers();
+            if (!numbers) return;
+            showResult(numbers[1] === 0 ? "Cannot divide by zero" : numbers[0] / numbers[1]);
+        });
+
+        document.querySelector("#clear-button").addEventListener("click", function () {
+            first.value = "";
+            second.value = "";
+            showResult("—");
+        });
+    </script>
+</body>
+</html>

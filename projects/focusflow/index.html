@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOCUSFLOW Task Manager</title>
+    <link rel="stylesheet" href="../../project.css">
+</head>
+<body>
+    <a class="back-link" href="../../index.html">← Back to portfolio</a>
+    <main class="project-shell">
+        <header class="project-header">
+            <div>
+                <p class="eyebrow">Personal productivity</p>
+                <h1>FOCUSFLOW</h1>
+            </div>
+            <div class="progress-box">
+                <strong id="completion-count">0 / 0</strong>
+                <span>completed</span>
+            </div>
+        </header>
+
+        <form id="task-form" class="task-form">
+            <input id="task-input" type="text" placeholder="What do you want to finish?" required>
+            <select id="task-priority" aria-label="Task priority">
+                <option value="Low">Low priority</option>
+                <option value="Medium" selected>Medium priority</option>
+                <option value="High">High priority</option>
+            </select>
+            <button type="submit">Add Task</button>
+        </form>
+
+        <section class="task-panel" aria-label="Task list">
+            <div class="panel-heading">
+                <h2>Today's tasks</h2>
+                <button id="clear-completed" class="text-button" type="button">Clear completed</button>
+            </div>
+            <ul id="task-list"></ul>
+        </section>
+    </main>
+    <script>
+        const form = document.querySelector("#task-form");
+        const input = document.querySelector("#task-input");
+        const priority = document.querySelector("#task-priority");
+        const list = document.querySelector("#task-list");
+        const completionCount = document.querySelector("#completion-count");
+        const storageKey = "focusflow-task-manager";
+
+        function updateCount() {
+            const tasks = list.querySelectorAll("li");
+            const completed = list.querySelectorAll("li.completed");
+            completionCount.textContent = `${completed.length} / ${tasks.length}`;
+        }
+
+        function saveTasks() {
+            const tasks = Array.from(list.querySelectorAll("li")).map(function (item) {
+                return {
+                    text: item.querySelector("span:first-child").textContent,
+                    priority: item.querySelector(".priority").textContent,
+                    completed: item.classList.contains("completed")
+                };
+            });
+            localStorage.setItem(storageKey, JSON.stringify(tasks));
+        }
+
+        function createTask(task) {
+            const item = document.createElement("li");
+            item.className = "task-item";
+            if (task.completed) item.classList.add("completed");
+
+            const label = document.createElement("span");
+            label.textContent = task.text;
+            const tag = document.createElement("span");
+            const priorityName = task.priority || "Medium";
+            tag.className = `priority ${priorityName.toLowerCase()}`;
+            tag.textContent = priorityName;
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "remove-button";
+            remove.textContent = "Remove";
+            remove.addEventListener("click", function (event) {
+                event.stopPropagation();
+                item.remove();
+                saveTasks();
+                updateCount();
+            });
+
+            item.append(label, tag, remove);
+            item.addEventListener("click", function () {
+                item.classList.toggle("completed");
+                saveTasks();
+                updateCount();
+            });
+            list.appendChild(item);
+        }
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            const text = input.value.trim();
+            if (!text) return;
+
+            createTask({ text: text, priority: priority.value, completed: false });
+            saveTasks();
+            input.value = "";
+            input.focus();
+            updateCount();
+        });
+
+        document.querySelector("#clear-completed").addEventListener("click", function () {
+            list.querySelectorAll("li.completed").forEach(function (item) {
+                item.remove();
+            });
+            saveTasks();
+            updateCount();
+        });
+
+        try {
+            const savedTasks = JSON.parse(localStorage.getItem(storageKey) || "[]");
+            savedTasks.forEach(createTask);
+        } catch (error) {
+            localStorage.removeItem(storageKey);
+        }
+
+        updateCount();
+    </script>
+</body>
+</html>

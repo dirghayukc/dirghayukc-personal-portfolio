@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Project Collaboration</title>
+    <link rel="stylesheet" href="../../project.css">
+</head>
+<body>
+    <a class="back-link" href="../../index.html">← Back to portfolio</a>
+    <main class="project-shell">
+        <header class="project-header">
+            <div>
+                <p class="eyebrow">Team workspace</p>
+                <h1>Project Board</h1>
+            </div>
+            <span class="status-badge">0 active tasks</span>
+        </header>
+
+        <section class="stats-grid" aria-label="Project summary">
+            <div><strong id="total-count">0</strong><span>Total tasks</span></div>
+            <div><strong id="todo-count">0</strong><span>To do</span></div>
+            <div><strong id="done-count">0</strong><span>Completed</span></div>
+        </section>
+
+        <form id="task-form" class="task-form">
+            <input id="task-input" type="text" placeholder="Add a project task" required>
+            <select id="task-owner" aria-label="Assign member">
+                <option>Unassigned</option>
+                <option>Dirghayu</option>
+                <option>Member 2</option>
+                <option>Member 3</option>
+            </select>
+            <button type="submit">Add Task</button>
+        </form>
+
+        <section class="task-panel" aria-label="Project task board">
+            <div class="panel-heading">
+                <h2>Team tasks</h2>
+                <span id="project-status">In progress</span>
+            </div>
+            <ul id="task-list"></ul>
+        </section>
+    </main>
+    <script>
+        const form = document.querySelector("#task-form");
+        const input = document.querySelector("#task-input");
+        const owner = document.querySelector("#task-owner");
+        const list = document.querySelector("#task-list");
+        const totalCount = document.querySelector("#total-count");
+        const todoCount = document.querySelector("#todo-count");
+        const doneCount = document.querySelector("#done-count");
+        const statusBadge = document.querySelector(".status-badge");
+        const projectStatus = document.querySelector("#project-status");
+        const storageKey = "student-project-board";
+
+        function updateCounts() {
+            const tasks = list.querySelectorAll("li");
+            const completed = list.querySelectorAll("li.completed");
+            totalCount.textContent = tasks.length;
+            todoCount.textContent = tasks.length - completed.length;
+            doneCount.textContent = completed.length;
+            statusBadge.textContent = `${tasks.length - completed.length} active tasks`;
+            projectStatus.textContent = tasks.length > 0 && completed.length === tasks.length
+                ? "Completed"
+                : "In progress";
+        }
+
+        function saveTasks() {
+            const tasks = Array.from(list.querySelectorAll("li")).map(function (item) {
+                return {
+                    text: item.querySelector(".task-details span").textContent,
+                    owner: item.querySelector(".task-details small").textContent.replace("Assigned to ", ""),
+                    completed: item.classList.contains("completed")
+                };
+            });
+            localStorage.setItem(storageKey, JSON.stringify(tasks));
+        }
+
+        function createTask(task) {
+            const item = document.createElement("li");
+            item.className = "task-item project-board-task";
+            if (task.completed) item.classList.add("completed");
+
+            const details = document.createElement("div");
+            details.className = "task-details";
+            const title = document.createElement("span");
+            title.textContent = task.text;
+            const member = document.createElement("small");
+            member.textContent = "Assigned to " + task.owner;
+            details.append(title, member);
+
+            const complete = document.createElement("button");
+            complete.type = "button";
+            complete.className = "complete-button";
+            complete.textContent = task.completed ? "Reopen" : "Complete";
+            complete.addEventListener("click", function () {
+                item.classList.toggle("completed");
+                complete.textContent = item.classList.contains("completed") ? "Reopen" : "Complete";
+                saveTasks();
+                updateCounts();
+            });
+
+            item.append(details, complete);
+            list.appendChild(item);
+        }
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            const text = input.value.trim();
+            if (!text) return;
+
+            createTask({ text: text, owner: owner.value, completed: false });
+            saveTasks();
+            input.value = "";
+            input.focus();
+            updateCounts();
+        });
+
+        try {
+            const savedTasks = JSON.parse(localStorage.getItem(storageKey) || "[]");
+            savedTasks.forEach(createTask);
+        } catch (error) {
+            localStorage.removeItem(storageKey);
+        }
+
+        updateCounts();
+    </script>
+</body>
+</html>
