@@ -1,1 +1,0 @@
-Save genuine screenshots here: (1) source code in VS Code, (2) page output in a browser, (3) W3C validator showing no errors, and (4) public GitHub repository page. Do not submit placeholders as evidence.
